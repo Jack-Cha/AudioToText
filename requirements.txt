@@ -1,0 +1,14 @@
+# OpenAI API 사용
+openai>=1.0.0
+
+# 화자 구분 (Speaker Diarization)
+pyannote.audio
+
+# 오디오 처리
+pydub
+
+# GPU 가속을 사용하려면 다음 명령어로 PyTorch CUDA 버전을 설치하세요:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# 기존 로컬 Whisper (더 이상 필요 없음)
+# openai-whisper

@@ -1,0 +1,22 @@
+# Clova Speech API Configuration
+
+# ===== CLOVA Speech Settings =====
+clova.secret.key=YOUR_SECRET_KEY_HERE
+clova.invoke.url=YOUR_INVOKE_URL_HERE
+clova.language=Kor
+
+# ===== Object Storage Settings (Required for Long Sentence Recognition) =====
+# Get these from: https://console.ncloud.com/objectStorage/objectStorageList
+storage.endpoint=https://kr.object.ncloudstorage.com
+storage.region=kr-standard
+storage.access.key=YOUR_ACCESS_KEY
+storage.secret.key=YOUR_SECRET_KEY
+storage.bucket.name=YOUR_BUCKET_NAME
+
+# ===== Output Settings =====
+output.directory=Text
+
+# ===== Processing Mode =====
+# use.object.storage=true  -> Use Object Storage (for large files, Long Sentence Recognition)
+# use.object.storage=false -> Direct upload (for small files, Short Sentence Recognition)
+use.object.storage=true

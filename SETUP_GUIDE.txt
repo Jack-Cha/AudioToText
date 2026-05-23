@@ -1,0 +1,54 @@
+===================================
+Object Storage 설정 가이드
+===================================
+
+1단계: Object Storage 버킷 생성
+-----------------------------------
+1. https://console.ncloud.com/objectStorage/objectStorageList 접속
+2. "버킷 생성" 클릭
+3. 버킷 이름 입력 (예: my-audio-bucket)
+4. 리전: Korea (kr-standard) 선택
+5. 생성 완료
+
+
+2단계: Access Key 발급
+-----------------------------------
+1. https://console.ncloud.com/mypage/manage/authkey 접속
+2. "API 인증키 관리" 클릭
+3. "신규 API 인증키 생성" 클릭
+4. Access Key ID 복사
+5. Secret Key 복사 (한번만 보여주므로 꼭 저장!)
+
+
+3단계: config.properties 파일 수정
+-----------------------------------
+D:\GitHub\AudioToText\AudioToText\config.properties 파일을 열어서:
+
+clova.secret.key=d07bac3b118840f88880663a3be58556
+clova.invoke.url=https://clovaspeech-gw.ncloud.com/external/v1/13944/f87a3c30f6b5a0111d22db1d0a2a14039195c6a8f134c7352b49498736b0195c
+clova.language=Kor
+
+storage.endpoint=https://kr.object.ncloudstorage.com
+storage.region=kr-standard
+storage.access.key=여기에_2단계에서_복사한_Access_Key_ID_입력
+storage.secret.key=여기에_2단계에서_복사한_Secret_Key_입력
+storage.bucket.name=여기에_1단계에서_만든_버킷_이름_입력
+
+output.directory=Text
+use.object.storage=true
+
+
+4단계: 실행
+-----------------------------------
+mvn exec:java -Dexec.mainClass="com.audiototext.clovanote.ClovaNoteApp" -Dexec.args="./Audio"
+
+
+===================================
+작동 방식
+===================================
+1. 음성 파일을 Object Storage에 업로드
+2. CLOVA Speech API 호출 (Object Storage 경로 전달)
+3. 변환 결과 받아서 텍스트 파일로 저장
+4. Object Storage에서 임시 파일 자동 삭제
+
+파일 크기 제한 없음!
